@@ -1,0 +1,179 @@
+\input{style}
+\hypersetup{pdftitle={The cost of prescribed deletion deficits in union-closed families}}
+\newcommand{\D}{\Delta}
+\newcommand{\cfam}{\mathcal C}
+\title{The cost of prescribed deletion deficits\\ in union-closed families}
+\author{\authorname}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+We give an exact realization cost for prescribed integer deficits after coordinate deletions when one layer is a full cube and the others have size at most two. The same minimum holds without layer restrictions for two points whenever both reciprocal deletions strictly decrease the surviving deficit. For any number of marks we obtain lower bounds by adding changes along a chain of deletions. Lean 4 proofs accompany the results.
+\end{abstract}
+\maketitle
+\section{What the trace counts miss}
+
+Let~$T$ be a nonempty set of~$n$ marked points. We consider finite families~$\F$ of distinct finite sets closed under binary unions, with~$T\subseteq\bigcup\F$. We may choose additional points freely. For~$S\subseteq T$ and~$j\in T\setminus S$ put
+\begin{equation*}
+ P_S\F=\{A\setminus S:A\in\F\},\qquad
+ d_{S,j}=|P_S\F|-2|\{B\in P_S\F:j\in B\}|\,.
+\end{equation*}
+Each distinct image is counted once. A layer at an exterior label~$E$ is the family of traces~$\{A\cap T:A\in\F,\ A\setminus T=E\}$. In contrast, the fibre~$H_s$ at a trace~$s\subseteq T$ consists of the labels supporting~$s$. Long~\cite[Section 4]{law} realizes every positive rational law of the marked trace with full products~$H_s\vee H_t=H_{s\cup t}$, where $\vee$ denotes all pairwise unions.
+
+\smallhead{Example.} Even full products and exact trace counts do not determine~$d$. Take~$T=\{x,y\}$, $Z=\{a,b,c,d\}$ disjoint from~$T$ and~$E_i=Z\setminus\{i\}$. The entries below are layers. A dash denotes an absent layer, and~$0$ denotes the empty trace.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $\varnothing$ & $E_a$ & $E_b$ & $E_c$ & $E_d$ & $Z$\\
+\midrule
+$\F$ & $\{0\}$ & $\{0,x\}$ & $\{y\}$ & $\{y\}$ & --- & $2^T$\\
+$\G$ & $\{0\}$ & $\{0\}$ & $\{y\}$ & $\{y\}$ & $\{x\}$ & $2^T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both families are union-closed since distinct coatom labels unite to~$Z$. In each family the four trace counts in order~$0,x,y,xy$ are~$(3,2,3,1)$. The empty label lies in~$H_0$, every fibre contains~$Z$, and~$H_{xy}=\{Z\}$. These facts and closure give the full product identities, including the pair~$x,y$. Yet after erasing~$x$ the point~$y$ occurs in three of six images in~$\F$ and three of seven in~$\G$. Only in~$\F$ do the two traces at~$E_a$ coalesce.
+
+\smallhead{The inverse problem.} For each~$S$ the integers~$d_{S,j}$ have the same parity as~$|P_S\F|$. The next result gives sufficiency and the exact cost in a specified class. The construction uses the exterior labels of Marić, Vučković and Živković~\cite[Appendix A.2]{tags}. The individual collapse rule is a special case of the projection count in Long~\cite[Section 1]{loss}.
+\clearpage
+
+\section{The restricted minimum}
+Consider all families with one designated layer~$2^T$ and with at most two traces in every other layer. The exterior labels may vary. A full layer contributes zero to every surviving deficit. For a prescribed integer array of common parity in each row, put
+\begin{align*}
+ a_{R,j}&=\sum_{U\subseteq R}(-1)^{|R|-|U|}d_{U,j}
+     &&(\varnothing\ne R\subsetneq T,\ j\notin R,\ j\in T),\\
+ b_j&=2d_{T\setminus\{j\},j}-d_{\varnothing,j}
+     &&(j\in T).
+\end{align*}
+
+\begin{thm}\label{cost}
+The array is realizable. The minimum cardinality in the specified class is
+\begin{equation}\label{price}
+ 2^n+\max_{j\in T}|b_j|+
+       2\sum_{\varnothing\ne R\subsetneq T}\max_{j\in T\setminus R}|a_{R,j}|\,.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+A two-set layer is a chain by union closure. Write it as~$\{B,B\cup R\}$ with~$R\ne\varnothing$ and~$B\subseteq T\setminus R$. For~$j\notin R$ put~$\varepsilon_j=1-2{\bf1}_{j\in B}$. Whenever~$j$ survives, this layer contributes
+\begin{equation*}
+ \varepsilon_j (2-{\bf1}_{R\subseteq S}) \quad(j\notin R),\qquad 0\quad(j\in R)\,.
+\end{equation*}
+Indeed, the two images merge exactly for~$R\subseteq S$. A singleton layer~$\{B\}$ contributes~$\varepsilon_j$ for every surviving~$j$. Different labels remain distinct under deletion.
+
+Let~$c_{R,j}$ sum the signs over the two-set layers of difference~$R$, and~$e_j$ over singleton layers. For each fixed~$j$ the total is
+\begin{equation*}
+ d_{S,j}=e_j+2\sum_{\varnothing\ne R\subseteq T\setminus\{j\}} c_{R,j}
+           -\sum_{\varnothing\ne R\subseteq S}c_{R,j}\,.
+\end{equation*}
+Boolean inversion~\cite[Theorem 2.3.1]{mobius} gives~$c_{R,j}=-a_{R,j}$. Comparing the empty deletion with the deletion of all other marks gives~$e_j=b_j$. Each layer contributes only one sign to each applicable sum. The two maxima in~\eqref{price} therefore give lower bounds on the required multiplicities. A difference~$R=T$ affects no surviving deficit and can only increase the cost.
+
+Conversely, for fixed~$R$ the integers~$-a_{R,j}$ have common parity as~$j$ varies outside~$R$, by the parity of each row in the defining sum. The~$b_j$ also share a parity. For either vector of desired sums~$v$ take~$m=\max_j|v_j|$ layers. Include each applicable~$j$ in~$B$ in exactly~$(m-v_j)/2$ layers. All choices are independent, and the prescribed sums follow.
+
+Give each constructed layer its own label~$Z\setminus\{z\}$ on a fresh set~$Z$ with one more point than the number of such layers. Put~$2^T$ over~$Z$. Internal closure and the union of any two different labels give closure of the family. The construction attains~\eqref{price}.
+\end{proof}
+\clearpage
+\section{An exact unrestricted minimum for two points}
+
+Let~$T=\{x,y\}$, and write~$d_x=d_{\varnothing,x}$ and~$d'_x=d_{\{y\},x}$, with symmetric notation for~$y$. Set
+\begin{equation*}
+ p_x=d_x-d'_x,\qquad p_y=d_y-d'_y,\qquad b_i=2d'_i-d_i\quad(i=x,y)\,.
+\end{equation*}
+A positive~$p_x$ means that deleting~$y$ decreases the deficit of~$x$. This can happen even when~$x$ remains below half in the projection.
+
+\begin{thm}\label{both}
+Suppose~$d_x\equiv d_y\pmod 2$ and both~$p_x,p_y$ are positive. Among \emph{all} finite union-closed realizations, the least possible number of members is
+\begin{equation}\label{pairmin}
+ 4+2(p_x+p_y)+\max\{|b_x|,|b_y|\}\,.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Write~$N=|\F|$ and~$f_i=|\{A\in\F:i\in A\}|$. For a label outside the pair, write~$0,x,y,xy$ for its possible traces. Let~$X$ count layers containing~$0$ and~$x$ but missing~$y$, regardless of whether~$xy$ occurs. Define~$Y$ symmetrically. Let~$Q$ count the layers containing all four traces.
+
+Deleting~$x$ merges a pair omitting~$y$ in exactly~$X+Q$ layers. Indeed, the presence of~$0,x,y$ forces~$xy$ by closure. Each merger omitting~$y$ contributes~$1$ to~$p_y$, while each merger containing~$y$ contributes~$-1$. There are at least~$Q$ of the latter. Hence~$p_y\le X$ and, by symmetry, $p_x\le Y$.
+
+Both types occur. Take one layer of each type. The union of their exterior labels supports all four traces, by forming the four unions of choices from~$\{0,x\}$ and~$\{0,y\}$. In particular~$Q\ge1$. Counting the rows containing and omitting~$x$ separately gives
+\begin{equation*}
+ f_x\ge X+2Q\ge p_y+2,\qquad
+ N-f_x\ge X+2Y+2Q\ge p_y+2p_x+2\,.
+\end{equation*}
+Since~$d_x=N-2f_x$ and~$b_x=d_x-2p_x$, these inequalities give
+\begin{equation*}
+ N\ge4+2(p_x+p_y)+b_x,\qquad N\ge4+2(p_x+p_y)-b_x\,.
+\end{equation*}
+Exchanging~$x$ and~$y$ proves the lower bound. For the upper bound apply Theorem~\ref{cost}. The two singleton coefficients are~$-p_x$ and~$-p_y$, so its construction has precisely the size in~\eqref{pairmin}.
+\end{proof}
+
+\smallhead{Example.} Take~$(d_x,d_y)=(7,5)$ and~$(d'_x,d'_y)=(2,2)$. Both points remain scarce. The minimum is~$4+2(5+3)+3=23$. One full layer, three layers of type~$\{0,x\}$, five of type~$\{0,y\}$, two of type~$\{xy\}$ and one of type~$\{x\}$ suffice. Use the exterior labels of Theorem~\ref{cost}. The original frequencies are~$8$ and~$9$.
+
+\smallhead{Symmetric case.} If~$d_x=d_y=t\ge1$ and~$d'_x=d'_y=0$, the minimum is~$5t+4$. In this case each deletion brings the surviving point to exactly half.
+\clearpage
+\section{Lower bounds along a chain of deletions}
+
+Write~$N_S=|P_S\F|$. For~$S\subseteq U\subseteq T$ put
+\begin{equation*}
+ V(S,U)=\max_{j\in T\setminus U}|d_{S,j}-d_{U,j}|,\qquad
+ L(U)=\max_{j\in T\setminus U}\max\{|d_{U,j}|,d_{U,j}+2\}\,,
+\end{equation*}
+with empty maxima equal to zero. For any chain~$S_0\subseteq\cdots\subseteq S_m\subseteq T$ let~$V_*=\sum_{i=0}^{m-1}V(S_i,S_{i+1})$ and~$S=S_m$.
+
+\begin{thm}\label{variation}
+For any finite family with all marks present in its union,
+\begin{align}
+  |\F|&\ge V_*+L(S),\label{end}\\
+  |\F|&\ge V_*+2V(S,S\cup\{x\})+|d_{S,x}|
+                && (x\in T\setminus S).\label{single}
+\end{align}
+If~$\F$ is union-closed and two remaining points~$x,y$ satisfy the two strict decreases of Theorem~\ref{both} in~$P_S\F$, then
+\begin{equation}\label{combined}
+ |\F|\ge V_*+4+2(p_x+p_y)+\max\{|b_x|,|b_y|\}\,,
+\end{equation}
+where the four deficits in the pair formula are measured starting from~$S$.
+\end{thm}
+
+\begin{proof}
+For~$j\notin U$, further deletion maps rows of~$P_S\F$ containing~$j$ onto those of~$P_U\F$ containing~$j$, and likewise for rows omitting~$j$. Both counts can only decrease. The absolute change in their difference is at most the sum of their losses. Thus
+\begin{equation*}
+ V(S,U)\le N_S-N_U,\qquad |\F|\ge V_*+N_S\,.
+\end{equation*}
+This also follows by counting lost rows as in Long~\cite[Section 1]{loss}. The maximizing point may change at each step. Each surviving mark occurs at least once, giving~$N_S\ge L(S)$.
+
+Deleting a single~$x$ loses one row for each merged pair. Each pair uses one row containing~$x$ and one omitting it. Hence the number lost is at most~$(N_S-|d_{S,x}|)/2$, proving~\eqref{single}. Finally, projection preserves union closure. Apply Theorem~\ref{both} to~$P_S\F$ with just~$x,y$ marked to obtain~\eqref{combined}.
+\end{proof}
+
+\smallhead{Alternating deficits.} For~$n\ge2$ and a positive integer~$D$, prescribe~$d_{S,j}=(-1)^{n-|S|}D$. These data satisfy parity. Starting from the empty deletion, remove one mark at a time until two remain. Each step costs at least~$2D$. The last two deficits change from~$D$ to~$-D$ on reciprocal deletion. By~\eqref{combined},
+\begin{equation*}
+ |\F|\ge 2(n-2)D+4+11D=(2n+7)D+4\,.
+\end{equation*}
+For example, with four marks and deficits of absolute value one, at least nineteen members are needed. No layer-size restriction enters this argument.
+\clearpage
+\section{Scope, examples and verification}
+\smallhead{Why the restriction matters.} For~$T=\{x,y\}$ and all deficits equal to~$1$, formula~\eqref{price} gives~$5$. With a fresh point~$z$ the family
+\begin{equation*}
+ \{\varnothing,\{z\},\{x,y,z\}\}
+\end{equation*}
+has the same profile and only three members. This family lacks a full layer. Thus~\eqref{price} is an upper bound for the unrestricted minimum and need not equal it.
+
+\smallhead{Graphs.} Let a loopless directed graph be given on~$T$, with~$n\ge2$. To make a surviving~$j$ abundant precisely when the deleted set meets its in-neighbourhood~$N^-(j)$, prescribe
+\begin{equation*}
+ d_{S,j}=1-2|S\cap N^-(j)|\,.
+\end{equation*}
+All rows have odd entries. Only singleton differences have nonzero coefficients, each of magnitude at most two. Also~$|b_j|=\bigl|1-4\deg^-(j)\bigr|\le4n-5$. Theorem~\ref{cost} thus gives a realization with at most~$2^n+8n-5$ members. All marks are initially scarce. Deleting a single point realizes precisely its outgoing arrows.
+
+\smallhead{Arbitrary profiles.} If~$|d_{S,j}|\le D$ throughout, then~$|b_j|\le3D$ and~$|a_{R,j}|\le 2^{|R|}D$. Summing~\eqref{price} gives a family of at most
+\begin{equation*}
+ 2^n+3D+2D(3^n-1-2^n)
+\end{equation*}
+members. No restriction is imposed here on how often exterior points occur.
+
+\smallhead{Lean sources.} The project uses Lean~4.37.1 and mathlib. The declarations in \code{LayerAudit} include the lower bound and attainment in Theorem~\ref{cost}, both parts of the two-point minimum, and the three inequalities of Theorem~\ref{variation}. The declarations in \code{ProfileAudit} give a second construction by subcubes and include a conditional transfer to counterexamples. The comparison checks the statements in \code{Challenge.lean}. Only the specification file has placeholders. The six checkers accepted both exports with propositional extensionality, classical choice and quotient soundness as the permitted axioms. The numerical illustrations and corollaries in this note are deductions without separate comparison targets.
+
+\smallhead{Limits.} We make no claim of priority. The general minimum remains open here, as does Frankl's conjecture. The discussion of earlier work distinguishes the realization of trace counts from the realization of deficits after equal images coalesce.
+
+\begin{thebibliography}{9}
+\bibitem{law} C. D. Long, \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/full-conjecture/union-products/traces.md}{Eliminating two coordinates and the limit of a trace test}, research draft, 12 December 2026, Section 4.
+\bibitem{loss} C. D. Long, \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/7ceeb46451867e7c180c6c7b59b35041cdd374cb/research/full-conjecture/projection/simultaneous.md}{Deleting several points and controlling the new collisions}, research draft, 11 December 2026, Section 1.
+\bibitem{tags} F. Marić, B. Vučković and M. Živković, \href{https://arxiv.org/abs/1902.08765v1}{Fully Automatic, Verified Classification of all Frankl-Complete (FC(6)) Set Families}, 2019, Theorem 2 and Appendix A.2.
+\bibitem{mobius} J. L. Martin, \href{https://jlmartin.ku.edu/CombinatoricsNotes.pdf}{Lecture Notes on Algebraic Combinatorics}, 19 November 2026, Section 2.3.
+\end{thebibliography}
+\par\smallskip\noindent{\small\textit{Credits.} AI systems assisted with mathematical exploration, the proofs, Lean formalization and writing. Code by Khmura Ivan under Apache-2.0. Text by Khmura Ivan under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}

@@ -1,0 +1,2 @@
+'Frankl.Cost.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cost.chain_last' depends on axioms: [propext, Classical.choice, Quot.sound]

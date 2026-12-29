@@ -1,0 +1,7 @@
+'LayerAudit.restricted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.restricted_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.pair_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.chain_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.chain_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerAudit.chain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

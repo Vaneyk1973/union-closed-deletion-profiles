@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this formalization as below and acknowledge the original research cited in the README."
+type: software
+title: "The cost of prescribed deletion deficits in union-closed families"
+authors:
+  - family-names: "Khmura"
+    given-names: "Ivan"
+version: "0.1.0"
+repository-code: "https://github.com/Vaneyk1973/union-closed-deletion-profiles"
+date-released: 2026-12-29

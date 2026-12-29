@@ -1,0 +1,2 @@
+'Frankl.Cost.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Cost.formula' depends on axioms: [propext, Classical.choice, Quot.sound]

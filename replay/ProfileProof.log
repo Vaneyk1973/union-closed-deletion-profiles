@@ -1,0 +1,8 @@
+'ProfileAudit.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.simultaneous_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.counterexample_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.counterexample_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.deletion_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.counterexample_graph' depends on axioms: [propext, Classical.choice, Quot.sound]

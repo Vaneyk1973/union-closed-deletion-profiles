@@ -1,0 +1,64 @@
+'Frankl.Reduction.box_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.box_freq_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.box_freq_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.atom_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.three_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.mem_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.palette_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_freq_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_freq_left_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.sum_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.newTriple_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_have_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.residual_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.layers_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.counterexample_with_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.frankl_of_restricted_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.restricted_triple_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.triple_of_frankl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.tripleGoal_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.restrictedTripleGoal_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.box_atom_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.box_atom_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.labelled_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.finite_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.balanced_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.frame_with_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.Frame.preserve_special_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.mem_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_local_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_local_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_local_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.extension_exterior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.unused_local_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.realize_local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.forcing_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.nonFC_restriction_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frankl.Reduction.tripleGoal_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reduction.tripleGoal_iff_franklGoal : Frankl.TripleGoal ↔ Frankl.FranklGoal
+'Frankl.Reduction.restrictedTripleGoal_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reduction.restrictedTripleGoal_iff_franklGoal : Frankl.Reduction.RestrictedTripleGoal ↔ Frankl.FranklGoal
+'Frankl.Reduction.forcing_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reduction.forcing_dichotomy {α : Type} [DecidableEq α] (L : Finset (Finset α)) :
+  Frankl.Reduction.ForcesWinner L ↔ Frankl.Reduction.ForcesSupportWinner L ∨ Frankl.FranklGoal
+'Frankl.Reduction.nonFC_restriction_iff_franklGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reduction.nonFC_restriction_iff_franklGoal {α : Type} [DecidableEq α] (L : Finset (Finset α))
+  (h : ¬Frankl.Reduction.ForcesSupportWinner L) : Frankl.Reduction.ForcesWinner L ↔ Frankl.FranklGoal
+'Frankl.Reduction.realize_local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reduction.realize_local_obstruction {α : Type} [DecidableEq α] (hfail : ¬Frankl.FranklGoal)
+  (W : Finset (Finset α)) (T : Finset α) (hw : Frankl.UC W) (hscarce : ∀ t ∈ T, 2 * Frankl.freq W t < #W) (k : ℕ) :
+  ∃ δ x K,
+    Frankl.UC K ∧
+      (∃ A ∈ K, A.Nonempty) ∧
+        ¬Frankl.Winner K ∧
+          (∀ A ⊆ T, A.disjSum ∅ ∈ K ↔ A ∈ W) ∧
+            (∀ x_1 ∈ T, #K + 2 * Frankl.freq W x_1 = #W + 2 * Frankl.freq K (Sum.inl x_1)) ∧
+              (∀ x_1 ∉ T, Frankl.freq K (Sum.inl x_1) = 0) ∧
+                (∀ (y : δ), 2 * Frankl.freq K (Sum.inr y) + (k + 3) + #W ≤ #K) ∧ k + 3 + #W ≤ #K

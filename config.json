@@ -1,0 +1,27 @@
+{
+  "theorem_names": [
+    "LayerAudit.restricted_lower",
+    "LayerAudit.restricted_attained",
+    "LayerAudit.pair_lower",
+    "LayerAudit.pair_attained",
+    "LayerAudit.chain_floor",
+    "LayerAudit.chain_last",
+    "LayerAudit.chain_pair",
+    "ProfileAudit.realization",
+    "ProfileAudit.necessity",
+    "ProfileAudit.simultaneous_transfer",
+    "ProfileAudit.counterexample_profile",
+    "ProfileAudit.patterns",
+    "ProfileAudit.counterexample_patterns",
+    "ProfileAudit.deletion_graph",
+    "ProfileAudit.counterexample_graph"
+  ],
+  "definition_names": [],
+  "solution_module": "Solution",
+  "challenge_module": "Challenge",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

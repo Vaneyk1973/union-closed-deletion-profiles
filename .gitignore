@@ -1,0 +1,11 @@
+.lake/
+.recheck/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.ndjson
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.synctex.gz

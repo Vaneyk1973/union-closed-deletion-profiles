@@ -1,0 +1,12 @@
+The cost of prescribed deletion deficits in union-closed families
+Copyright 2026 Khmura Ivan
+
+Original Lean code and supporting programs by Khmura Ivan are provided under
+the Apache License, Version 2.0 (LICENSE). The original expository text,
+including the note, its LaTeX source and README, is licensed under
+Creative Commons Attribution 4.0 International (paper/LICENSE.txt).
+https://creativecommons.org/licenses/by/4.0/
+
+AI systems assisted with research, formalization, testing and writing.
+See README.md for references and the scope of the verification.
+Lean, mathlib and other dependencies retain their respective licenses.
