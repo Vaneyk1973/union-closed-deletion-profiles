@@ -1,5 +1,7 @@
 # The cost of prescribed deletion deficits in union-closed families
 
+**Cite v0.1.0** · Khmura, Ivan (2026) · Zenodo · [10.5281/zenodo.25798783](https://doi.org/10.5281/zenodo.25798783)
+
 [Five-page note and proofs](paper/LayerCosts.pdf) · [Lean statements](Challenge.lean) · [Proofs](Solution.lean) · [Verification targets](config.json)
 
 How small can a union-closed family be if we prescribe the frequencies of marked points after deletions? We work with integer deficits. For a finite family of distinct finite sets, erase a subset of the marked points from every set and count equal images only once. The deficit of a surviving point is the number of images omitting it minus the number containing it. Extra unmarked points are allowed. Each marked point occurs in the original family.
